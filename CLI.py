@@ -6,6 +6,7 @@ MAX_THREADS = 1000
 MAX_TIMEOUT = 60.0
 
 def validate_threads(value:str) -> int:
+    """Validate and parse the thread count within the allowed range."""
     try:
         threads = int(value)
     except ValueError:
@@ -16,6 +17,7 @@ def validate_threads(value:str) -> int:
         raise argparse.ArgumentTypeError(f"This input only accepts numbers between {MIN_THREADS} and {MAX_THREADS}.")
 
 def validate_timeout(value:str) -> float:
+    """Validate and parse the socket timeout as a finite positive number."""
     try:
         timeout = float(value)
     except ValueError:
@@ -31,6 +33,7 @@ def validate_timeout(value:str) -> float:
     return timeout
 
 def build_parser():
+    """Build and return the argument parser for the port scanner CLI."""
 
     parser = argparse.ArgumentParser(description="Multi-threaded port scanner program")
 
@@ -51,6 +54,7 @@ def build_parser():
     return parser
 
 def parse_arguments(args_list = None):
+    """Parse command-line arguments and return the resulting namespace."""
 
     parser = build_parser()
     args : argparse.Namespace = parser.parse_args(args_list)

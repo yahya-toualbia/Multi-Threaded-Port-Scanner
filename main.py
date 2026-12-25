@@ -5,6 +5,7 @@ from pathlib import Path
 
 parser = parse_arguments()
 def parse_number_spec(parseinput:str):
+    """Parse a port specification string of single ports, lists, and ranges into integers."""
     result = []
     for item in parseinput.strip().split(","):
         part = item.strip()
@@ -19,8 +20,8 @@ def parse_number_spec(parseinput:str):
             result.append(int(part))
     return result
 
-
 def resolve_output_path(output_arg: str):
+    """Normalize an output path and ensure it ends with a .json extension."""
     path = Path(output_arg)
     if path.suffix.lower() != ".json":
         path = path.with_name(f"{path.name}.json")
@@ -28,6 +29,7 @@ def resolve_output_path(output_arg: str):
 
 
 def save_json(output_arg: str, target: str, data: list[dict]):
+    """Create parent directories if needed and write scan results to a JSON file."""
     out_path = resolve_output_path(output_arg)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
